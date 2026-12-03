@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local planning specs (never commit internal scratch specs)
+/local-specs/
+local-specs/
