@@ -1,26 +1,88 @@
+/* File: src/app/globals.css */
+/* Purpose: Dark-mode-first semantic theme variables and mobile viewport overflow protection. */
+/* Architecture: Tailwind CSS v4 @custom-variant dark + @layer base tokens for Dark (#111111) and Light (#FAFAFA). */
+/* Team: nullPointers (SUST, Sylhet) — Bunon v3.0 Round 1 Prototype (Aethermind 2026). */
+
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:where(.dark, .dark *));
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --bg-canvas: #FAFAFA;
+    --bg-surface: #FFFFFF;
+    --bg-elevated: #F3F4F6;
+    --bg-pill-muted: #E4E4E7;
+    --bg-control-grey: #D4D4D8;
+    --text-primary: #111111;
+    --text-secondary: #52525B;
+    --accent-warm: #D97706;
+    --accent-marigold: #FFB020;
+    --status-live: #16A34A;
+    --border-dashed: rgba(0, 0, 0, 0.18);
+    --border-subtle: rgba(0, 0, 0, 0.08);
+    --bg-outer: #ECECEE;
+  }
+
+  .dark {
+    --bg-canvas: #111111;
+    --bg-surface: #1E1E1E;
+    --bg-elevated: #282828;
+    --bg-pill-muted: #242424;
+    --bg-control-grey: #B8B8BE;
+    --text-primary: #F5F5F5;
+    --text-secondary: #A1A1AA;
+    --accent-warm: #E88D34;
+    --accent-marigold: #FFB020;
+    --status-live: #22C55E;
+    --border-dashed: rgba(255, 255, 255, 0.2);
+    --border-subtle: rgba(255, 255, 255, 0.09);
+    --bg-outer: #09090B;
+  }
+
+  html,
+  body {
+    background-color: var(--bg-outer);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+      "Segoe UI", Roboto, "Noto Sans Bengali", "Nirmala UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@theme inline {
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-elevated: var(--bg-elevated);
+  --color-primary: var(--text-primary);
+  --color-secondary: var(--text-secondary);
+  --color-accent-warm: var(--accent-warm);
+  --color-marigold: var(--accent-marigold);
+  --color-status-live: var(--status-live);
+  --color-border-dashed: var(--border-dashed);
+  --color-border-subtle: var(--border-subtle);
+}
+
+.bunon-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+
+.bunon-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.bunon-scroll::-webkit-scrollbar-thumb {
+  background: var(--border-subtle);
+  border-radius: 9999px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }

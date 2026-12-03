@@ -1,69 +1,228 @@
-import Image from "next/image";
+// File: src/app/page.tsx
+// Purpose: Mobile-first 430px Bunon v3.0 workspace with floating avatar, glassy Today Card, and goals dropdown.
+// Architecture: Anchors TodayPeekSheet directly below the top-right goal button inside the Chat pane.
+// Team: nullPointers (SUST, Sylhet) — Bunon v3.0 Round 1 Prototype (Aethermind 2026).
 
-export default function Home() {
+"use client";
+
+import React, { useRef, useState } from "react";
+import { BottomTabBar } from "@/components/BottomTabBar";
+import { ChatStream } from "@/components/ChatStream";
+import { ChatTopHeader } from "@/components/ChatTopHeader";
+import { ComposerBar } from "@/components/ComposerBar";
+import { DemoTopBanner } from "@/components/DemoTopBanner";
+import { SecondaryViews } from "@/components/SecondaryViews";
+import { TodayDock } from "@/components/TodayDock";
+import { TodayPeekSheet } from "@/components/TodayPeekSheet";
+import { WorkspaceSheets, type ActiveSheet } from "@/components/WorkspaceSheets";
+import { pickDeterministicNextTask } from "@/lib/mentor-engine";
+import { applyContextFileToState } from "@/lib/state-mutations";
+import { useBunonState } from "@/lib/use-bunon-state";
+import type { OverlayScreen, PrimaryTab } from "@/types/bunon";
+
+export default function BunonPrototypePage() {
+  const {
+    state, setState, activeGoal, selectGoal, chatScope, setChatScope,
+    proofModal, setProofModal, resetDemo, setTheme, toggleSubstep,
+    submitProof, triggerShortcut, sendFreeText, approveProposal, cancelProposal, runUndo,
+  } = useBunonState();
+
+  const [bannerVisible, setBannerVisible] = useState(true);
+  const [activeTab, setActiveTab] = useState<PrimaryTab>("chat");
+  const [overlayScreen, setOverlayScreen] = useState<OverlayScreen>("none");
+  const [activeSheet, setActiveSheet] = useState<ActiveSheet>("none");
+  const [dockExpanded, setDockExpanded] = useState(true);
+  const [inputText, setInputText] = useState("");
+  const composerInputRef = useRef<HTMLTextAreaElement | null>(null);
+
+  const { current: currentTask } = pickDeterministicNextTask(state.tasks, state.activeGoalId);
+  const activeConv = chatScope.kind === "main_mentor" ? "main_mentor" : state.activeGoalId;
+  const visibleMessages = state.messages.filter((m) => m.conversationScope === activeConv);
+  const resetGoalScope = () =>
+    setChatScope({ kind: "goal", goalId: activeGoal.id, goalTitle: activeGoal.title });
+  const openMainChatForNewGoal = () => {
+    setOverlayScreen("none");
+    setActiveTab("chat");
+    setChatScope({ kind: "main_mentor" });
+    setTimeout(() => composerInputRef.current?.focus(), 40);
+  };
+  const switchToGoalChat = (goalId: string) => {
+    selectGoal(goalId);
+    setDockExpanded(true);
+    setOverlayScreen("none");
+    setActiveTab("chat");
+  };
+
+  const isChatVisible = overlayScreen === "none" && activeTab === "chat";
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <main className="max-w-[430px] mx-auto w-full min-h-dvh h-dvh overflow-x-hidden flex flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)] sm:border-x sm:border-[var(--border-subtle)] sm:shadow-2xl relative">
+      <DemoTopBanner
+        visible={bannerVisible}
+        onReset={() => {
+          resetDemo();
+          setActiveTab("chat");
+          setOverlayScreen("none");
+          setActiveSheet("none");
+          setDockExpanded(true);
+          setInputText("");
+        }}
+        onDismiss={() => setBannerVisible(false)}
+      />
+
+      {!isChatVisible ? (
+        <SecondaryViews
+          state={state}
+          activeTab={activeTab}
+          overlayScreen={overlayScreen}
+          setState={setState}
+          onBackFromOverlay={() => setOverlayScreen("none")}
+          onSetTheme={setTheme}
+          onSelectGoal={(id) => {
+            selectGoal(id);
+            setDockExpanded(true);
+          }}
+          onFocusTaskInChat={(task) => {
+            switchToGoalChat(task.goalId);
+            setTimeout(() => composerInputRef.current?.focus(), 40);
+          }}
+          onStartNewGoal={openMainChatForNewGoal}
+          onDiscussTimelineEntry={(entry) => {
+            const goal = state.goals.find((g) => g.id === entry.goalId) ?? activeGoal;
+            setState((p) => ({ ...p, activeGoalId: goal.id }));
+            setChatScope({
+              kind: "timeline",
+              goalId: goal.id,
+              goalTitle: goal.title,
+              entryId: entry.id,
+              entryTitle: entry.title,
+            });
+            setActiveTab("chat");
+            setTimeout(() => composerInputRef.current?.focus(), 40);
+          }}
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+      ) : (
+        <div className="relative flex-1 flex flex-col min-h-0 min-w-0">
+          <ChatTopHeader
+            agentName={state.agentName}
+            goalHeaderLabel={
+              chatScope.kind === "main_mentor" ? "Main chat" : `Goal: ${activeGoal.title}`
+            }
+            totalGoals={state.goals.length}
+            isGoalsMenuOpen={activeSheet === "peek"}
+            onOpenDrawer={() => setActiveSheet("drawer")}
+            onOpenAvatarSheet={() => setActiveSheet("avatar")}
+            onToggleGoalsMenu={() =>
+              setActiveSheet((cur) => (cur === "peek" ? "none" : "peek"))
+            }
+          />
+
+          <TodayPeekSheet
+            open={activeSheet === "peek"}
+            goals={state.goals}
+            activeGoalId={state.activeGoalId}
+            onClose={() => setActiveSheet("none")}
+            onSelectGoal={switchToGoalChat}
+            onJumpToGoals={() => setActiveTab("goals")}
+          />
+
+          {chatScope.kind !== "main_mentor" && (
+            <TodayDock
+              agentName={state.agentName}
+              task={currentTask}
+              expanded={dockExpanded}
+              onOpenAvatarSheet={() => setActiveSheet("avatar")}
+              onToggleExpanded={() => setDockExpanded((v) => !v)}
+              onToggleSubstep={toggleSubstep}
+              onTalkAboutSubstep={(task, sub) => {
+                setChatScope({
+                  kind: "step",
+                  goalId: activeGoal.id,
+                  goalTitle: activeGoal.title,
+                  taskId: task.id,
+                  substepId: sub.id,
+                  substepTitle: sub.title,
+                  durationLabel: sub.durationLabel,
+                });
+                setTimeout(() => composerInputRef.current?.focus(), 30);
+              }}
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          )}
+
+          <div className="relative flex-1 min-h-0 overflow-hidden">
+            <ChatStream
+              messages={visibleMessages}
+              aiBudgetPaused={state.aiBudgetPaused}
+              onUserScrollCollapse={() => setDockExpanded(false)}
+              onTapShortcutChip={triggerShortcut}
+              onApproveProposal={approveProposal}
+              onCancelProposal={cancelProposal}
+              onUndoToken={runUndo}
+              onOpenMemory={() => setOverlayScreen("memory")}
+            />
+          </div>
+
+          <ComposerBar
+            scope={chatScope}
+            activeGoalTitle={activeGoal.title}
+            inputText={inputText}
+            settingsLanguage={state.settingsLanguage}
+            inputRef={composerInputRef}
+            onChangeInput={setInputText}
+            onSend={() => {
+              sendFreeText(inputText);
+              setInputText("");
+            }}
+            onUnwindScope={() =>
+              chatScope.kind === "step" || chatScope.kind === "timeline"
+                ? resetGoalScope()
+                : setChatScope({ kind: "main_mentor" })
+            }
+            onReattachGoal={resetGoalScope}
+            onOpenAttachSheet={() => setActiveSheet("attach")}
+          />
         </div>
-      </main>
-    </div>
+      )}
+
+      <BottomTabBar
+        activeTab={activeTab}
+        overlayScreen={overlayScreen}
+        onSelectTab={(tab) => {
+          setOverlayScreen("none");
+          setActiveTab(tab);
+        }}
+      />
+
+      <WorkspaceSheets
+        state={state}
+        chatScope={chatScope}
+        overlayScreen={overlayScreen}
+        activeSheet={activeSheet}
+        proofModal={proofModal}
+        onCloseSheet={() => setActiveSheet("none")}
+        onCloseProofModal={() => setProofModal((p) => ({ ...p, open: false }))}
+        onSelectMainMentor={() => {
+          setOverlayScreen("none");
+          setActiveTab("chat");
+          setChatScope({ kind: "main_mentor" });
+        }}
+        onSelectGoalSubchat={switchToGoalChat}
+        onStartNewSideChat={openMainChatForNewGoal}
+        onOpenMemory={() => setOverlayScreen("memory")}
+        onOpenSettings={() => setOverlayScreen("settings")}
+        onRenameAgent={(agentName) => setState((p) => ({ ...p, agentName }))}
+        onSubmitProof={submitProof}
+        onOpenProofWithKind={(initialTab) =>
+          setProofModal({
+            open: true,
+            taskId: currentTask?.id ?? state.tasks[0].id,
+            initialTab,
+          })
+        }
+        onAttachContextFile={(name, size) =>
+          setState((p) => applyContextFileToState(p, name, size, activeConv))
+        }
+      />
+    </main>
   );
 }
