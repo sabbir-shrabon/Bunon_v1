@@ -1,179 +1,170 @@
-# Bunon (বুনন) — AI Goal Companion & Deterministic Agent Harness
+# Bunon — Talk. Plan. Do.
 
-*Talk. Plan. Do. — Aethermind 2026 (Category 2.6: Education / EdTech · UN SDG Target 4.4)*
+**Team NullPointers · Aethermind 2026 · EdTech Track**
 
-**Team:** **Team nullPointers** — Shahjalal University of Science and Technology (SUST), Sylhet, Bangladesh
+An adaptive goal-execution companion built as a deterministic agent harness—not an AI wrapper—designed to recover students on Day 14 when streak apps punish and generic chatbots forget.
+
+> [!IMPORTANT]
+> **Round 1 Compliance Scope (Aethermind 2026)**
+> - **Fresh Public Repository:** Created after **November 25, 2026**.
+> - **Static Frontend Prototype Only:** Prior to **December 11, 2026**, this repository contains **only** the static interactive frontend prototype (`bunon-v3`, Next.js static export) and project documentation.
+> - **Zero Backend or Secrets:** Zero backend API routes, zero database schemas/migrations, zero `.env` files, and zero AI or database SDKs are committed in Round 1.
 
 | Resource | Link |
 | :--- | :--- |
-| **Live Round 1 Prototype** | ['vercel'](https://bunonv1.vercel.app/)
-| **Pitch Deck (PDF)** | ['Slides'](https://drive.google.com/file/d/1GehsRBAHGzEoPzlOt0scZNw5N62nyH9y/view?usp=sharing)
-| **3-Minute Video Pitch** | ['YouTube'](https://youtu.be/0hchq2oIhn8)
-| **Architecture Overview** | [`docs/architecture-overview.md`](./docs/architecture-overview.md)
-| **License** | Apache License 2.0 ([`LICENSE`](./LICENSE))
+| **Live Prototype (`bunon-v3`)** | https://bunonv1.vercel.app/ |
+| **7-Slide Pitch Deck** | https://drive.google.com/file/d/1GehsRBAHGzEoPzlOt0scZNw5N62nyH9y/view?usp=sharing |
+| **3-Minute Pitch Video** | https://youtu.be/0hchq2oIhn8 |
+| **Architecture Overview** | [`docs/architecture-overview.md`](./docs/architecture-overview.md) |
+| **License** | Apache License 2.0 ([`LICENSE`](./LICENSE)) |
 
 ---
 
-> [!IMPORTANT]
-> **Aethermind 2026 Round 1 Compliance Notice (Rules 3.2 & 5.3)**
-> - This is a **fresh greenfield public repository** created after **November 25, 2026**.
-> - Prior to **December 11, 2026 at 12:00 PM**, this repository contains **only** the static frontend UI prototype (`output: "export"`) and architecture documentation.
-> - **Zero** backend API routes (`src/app/api/`), **zero** database schemas or `.sql` migrations, **zero** `.env` files, and **zero** database or AI SDK packages are present in this Round 1 build.
+## 1. The Problem & Day 14 Recovery Moment
+
+Students across universities in Bangladesh—and globally—face a persistent **Reality Gap**: theory-heavy coursework leaves little room for applied execution, self-directed learners get buried under overwhelming resource dumps, and a single disrupted week (midterms, load-shedding, or family commitments) triggers permanent drop-off.
+
+Global empirical evidence reflects this drop-off starkly: **52% of MOOC registrants never open courseware, and only 3.13% finish** (Reich & Ruipérez-Valiente, *Science*, 2019).
+
+When a student returns after a missed week, existing tools fail them at the exact **Day 14 Recovery Moment**:
+
+| Approach | What Happens on Day 14 After a Missed Week | Outcome for the Student |
+| :--- | :--- | :--- |
+| **Generic Chatbots** | Forget last week's progress and context; reply with vague, bloated 20-step advice that forces the student to re-explain everything. | Cognitive overload → student closes the tab. |
+| **Habit & Streak Apps** | Reset streaks to zero and surface red missed-day counters that punish normal academic interruptions. | Guilt spiral → student abandons the goal. |
+| **Bunon (`bunon-v3`)** | Recalls exact prior context—e.g., **Rafi** returning on Day 14 with `5/10` customer discovery questions completed—and slices the next action into **2 calm steps in 20 minutes** with zero guilt. | Immediate, low-friction momentum → student ships work. |
 
 ---
 
-## 1. The Problem & Solution (Bangladesh Context)
+## 2. What's Built in Round 1 (`bunon-v3` Static Prototype)
 
-Across universities in Bangladesh, thousands of students start ambitious self-directed goals every semester—landing a first freelance client, preparing for IELTS, or building a software portfolio—only to drop off between **Week 1 and Week 4**. Generic AI chatbots make this worse:
+`bunon-v3` is a mobile-first (`430px` workspace), client-side interactive prototype preloaded with Rafi's Day 14 scenario across active goals (*Become an Entrepreneur* and *IELTS Prep*). No login or API key is required to explore the implemented flows:
 
-- They **forget context** across days and force students to re-explain their reality every session.
-- They generate **bloated 20-step plans** that collapse the moment midterms, load-shedding, or family commitments interrupt a week.
-- Traditional habit trackers punish pauses with **broken streaks and missed-day guilt**, pushing students to quit after a 3-day gap.
-
-**Bunon (বুনন)**—meaning *weaving* in Bangla—solves drop-off with a calm, chat-first goal companion built around a deterministic agent harness:
-
-- **Durable, inspectable memory:** Remembers a student's schedule constraints, tools, and learning pace across weeks—visible and editable at any time.
-- **Completion-gated weekly cycles:** Weeks advance when real deliverables ship, not when the calendar arbitrarily rolls over—with **zero missed-day counters**.
-- **Deterministic next-step picking:** Always surfaces one clear, right-sized next action instead of an overwhelming dashboard.
-- **Honest partial progress (`Partly done`):** Recognizes sub-step momentum in Marigold (`#FFB020`) and gates final deliverable completion behind user-owned proof (*Saved*, never AI-policed).
+- **Two-Path Onboarding (File & Context-Aware Setup):** Start a new goal directly in the main companion chat (`src/app/page.tsx`) or attach a syllabus/context file (`≤ 5 MB` PDF, DOCX, TXT, MD, or image via `src/components/AttachSheet.tsx`) so Bunon can shape a realistic plan from existing material instead of starting from a blank slate.
+- **Today Dock (`src/components/TodayDock.tsx`):** A floating, collapsible 3-slot focus card anchored above the chat stream. Supports instant zero-AI sub-step check-offs with honest Marigold (`#FFB020`) `Partly done` progress, deterministic 20-minute task slicing, and one-tap **`Talk about it ↪`** pills that attach exact sub-step context into the composer for task-focused chat.
+- **Approval Cards (`src/components/ProposalCard.tsx`):** Inline **Before → After** weekly and schedule co-replanning preview cards triggered by replanning requests or shortcut chips. Nothing mutates silently: users explicitly **Approve** or **Cancel**, and every approved change generates a receipt with one-tap, state-based field-level **Undo** (`src/lib/reply-and-undo.ts`).
+- **What Bunon Knows (`src/components/MemoryView.tsx`):** A calm, transparent, plain-human notebook split into **`About you`** (plan, energy, and friction context) and **`How I work`** (companion promises). Every memory item can be **Pinned**, **Edited**, **Added**, or **Forgotten** with explicit scope confirmation (`src/components/ForgetConfirmModal.tsx`).
+- **Golden Thread (`src/components/WovenThreadPath.tsx`, `src/components/ProofSheet.tsx`, `src/components/TimelinesView.tsx`):** A vertical Marigold progress timeline weaving proof-backed milestones with **zero missed-day counters or streak guilt**. Final task completion is backed by user-owned proofs (Photo, Note, or Link recorded honestly as *"Saved"*) with local/private proof controls—photo proofs stay private and are never sent to an AI model.
 
 ---
 
-## 2. Try the Interactive Round 1 Prototype (Rafi — Day 14 Walkthrough)
+## 3. System Architecture — Deterministic Agent Harness (Not an AI Wrapper)
 
-Open the live link above (**no login or API key required**) to experience Bunon through the eyes of **Rafi**, a CS undergrad in Sylhet returning on Day 14 after a 4-day gap:
-
-1. **Floating Glassy Today Card:** Check sub-steps 1–2 to see instant Marigold (`Partly done`) progress; tap **Step 3** to trigger the **Proof Sheet** (Photo / Note / Link — recorded honestly as *"Saved"*, never AI-*"verified"*).
-2. **Dashed Shortcut Chips:** Tap `What do I do now?`, `I only have 20 minutes`, `I'm stuck on pricing`, and `At 7pm tomorrow, do this` to inspect the inline **Class C Proposal Card** → click **Approve** → test state-based, field-level **Undo**.
-3. **`Talk about it ↪` Context Pill:** Tap `Talk about it ↪` on any sub-step to attach exact task context into the docked composer pill without auto-sending; tap `x` to unwind scope cleanly (`Step → Goal → Main Mentor`).
-4. **What Bunon Knows (Tap Companion Avatar):** Tap the top-left companion avatar (or open the Drawer `≡`) to read `About you` and `How I work` as human-first living documents, with **Pin**, **Edit**, and **Class D Forget** scope confirmation.
-5. **Goals (Woven Golden Thread) & Timelines:** Switch between active goals via the top slider or top-right dropdown, inspect saved proofs woven along the Marigold thread, and react or discuss progress in **Timelines**.
-
----
-
-## 3. Why Bunon Is Not an AI Wrapper (Planned 9-Stage Agent Harness)
-
-Rather than wiring a chat box directly to a raw LLM prompt, Bunon wraps reasoning inside a **single deterministic 9-stage agent harness** (to be built in TypeScript + PostgreSQL during **December 11–20, 2026**). The model proposes intent and candidate plans; trusted TypeScript and PostgreSQL own validation, ordering, authorization, state mutation, and verification.
+Bunon separates deterministic execution guarantees from bounded AI reasoning. Code owns truth, state, and safety; the model only proposes plans and context-aware coaching when deterministic rules cannot answer directly.
 
 ```mermaid
-flowchart LR
-    S1["1. Ingest"] --> S2["2. Context Assembly"]
-    S2 --> S3["3. Memory Retrieval"]
-    S3 --> S4["4. Reasoning"]
-    S4 --> S5["5. Execution"]
-    S5 --> S6["6. Delivery"]
-    S6 --> S7["7. Write-Back"]
-    S7 --> S8["8. Consolidation"]
-    S8 --> S9["9. Re-Entry"]
+flowchart TB
+    L1["Layer 01 — Deterministic Core: Task state, completion-gated cycles, slicing, schedules, proofs, fallback"]
+    L2["Layer 02 — Bounded AI (Planned Gemini Pipeline): Context-aware planning, Day 14 recovery, task Q&A"]
+    L3["Layer 03 — Modular Tools (Planned MCP Layer): Founder & peer discovery, exact guides, niche feed"]
+
+    L1 <--> L2
+    L2 <--> L3
 ```
 
-| Stage | Responsibility (Server-Side TypeScript + PostgreSQL) |
-| :--- | :--- |
-| **1. Ingest** | Authenticate user, resolve conversation scope, timezone, message/chip event, and idempotency key. |
-| **2. Context Assembly** | Load the smallest authoritative snapshot: active conversation continuity, Today state, goal/task refs, and user settings. |
-| **3. Memory Retrieval** | Hybrid retrieval (structured + keyword + semantic) capped strictly at **12 memories** per turn (pinned first). |
-| **4. Reasoning** | Run deterministic router first; invoke a scoped LLM + max 3 skill playbooks only when code cannot answer directly. |
-| **5. Execution** | Validate tool contracts, dependency graph, Classes A–D authorization, per-goal FIFO queue, and PostgreSQL transactions. |
-| **6. Delivery** | Report only database-verified outcomes, render Class B/C/D preview cards, or ask one focused clarification. |
-| **7. Write-Back** | Record verified domain events and eligible memory candidates through a single validated write gate. |
-| **8. Consolidation** | Compact older transcripts into hierarchical summaries and version-bump superseded memories. |
-| **9. Re-Entry** | Persist exact resume state so the next session picks up seamlessly without repeating questions. |
+- **Layer 01 — Deterministic Core:** Owns authoritative task state, completion-gated weekly cycles (weeks advance when proof-backed deliverables ship, not by calendar guilt), deterministic 20-minute task-slicing, schedule/reminder arithmetic, saved proofs, Classes A–D authorization, field-level Undo, and **deterministic fallback behavior** so core check-offs, proofs, and slicing keep working seamlessly during AI rate limits or model degradation.
+- **Layer 02 — Bounded AI (Planned Gemini Pipeline):** Invoked strictly behind a server-side firewall with capped memory retrieval (`≤ 12` items/turn) for context-aware planning, Day 14 recovery coaching, and specific task answers.
+- **Layer 03 — Modular Tools (Planned MCP Tool Layer):** Extensible tool interfaces for founder and peer discovery, exact vetted guides (no hallucinated links), and curated niche feeds.
 
-### Five Architectural Pillars
-
-- **Deterministic-First Routing:** Clear daily reads (`What do I do now?`), task picking, 20-minute slicing, scheduling math, and shortcut chips execute in plain TypeScript (**`0` LLM tokens**).
-- **Hybrid Authorization (Classes A–D):** Only low-risk, reversible actions (**Class A**, e.g., marking a satisfied task step) execute immediately. Atomic multi-writes (**Class B**), goal/schedule/plan changes (**Class C**), and destructive forget/delete actions (**Class D**) always require an explicit preview and user approval.
-- **Per-Goal FIFO Queue & Field-Level State Undo:** Writes targeting the same `goal_id` serialize in arrival order to prevent lost updates. Every reversible mutation issues a state-based undo token that reverts **only unchanged fields**, preserving any later edits the user made.
-- **Scoped Memory & Privacy:** At most **12 memories** load per turn (up to 6 pinned first), never full raw history. Credentials/secrets are never stored, and photo proofs upload directly to private object storage—**never sent to an LLM**.
-- **Graceful Degradation:** Core Today views, sub-step checkmarks, proof saving, scheduling math, and deterministic shortcut chips keep working even if AI rate limits spike or a user's daily model budget is exhausted.
-
-See [`docs/architecture-overview.md`](./docs/architecture-overview.md) for the complete technical summary.
+For the detailed 9-stage harness lifecycle and Classes A–D authorization policy, see [`docs/architecture-overview.md`](./docs/architecture-overview.md).
 
 ---
 
-## 4. UN SDG Target 4.4 Alignment
+## 4. UN SDG Alignment & Measurable Impact
 
-Bunon directly targets **UN SDG Target 4.4**:
-> *"Substantially increase the number of youth and adults who have relevant skills, including technical and vocational skills, for employment, decent jobs, and entrepreneurship."*
+Bunon directly advances two complementary United Nations Sustainable Development Goal targets:
 
-By helping students in Bangladesh bridge the gap between *starting* a self-directed technical/career skill and *shipping* concrete work, Bunon tracks three measurable impact indicators:
+- **UN SDG Target 4.4:** Substantially increase the number of youth and adults with relevant technical, vocational, and entrepreneurial skills for employment and decent work.
+- **UN SDG Target 8.3:** Promote development-oriented productive mindsets, creativity, innovation, and consistent venture-building habits among youth.
 
-| Impact Indicator | Definition | Target Outcome |
+| Bunon Mechanism | Primary Impact Metric | Measurable Student Outcome |
 | :--- | :--- | :--- |
-| **Weekly Deliverable Completion Rate** | Percentage of active users completing at least one proof-backed weekly deliverable per cycle. | Move students from passive video watching to consistent weekly shipping. |
-| **3+ Day Comeback Rate** | Percentage of students who resume and complete a sub-step within 48 hours of returning after a 3+ day pause. | Eliminate guilt-induced dropout during exams or life interruptions. |
-| **Saved Proof-of-Work Portfolios** | Cumulative verified-by-user artifacts (links, notes, screenshots) woven into each student's Goal thread. | Tangible evidence of skills for freelancing, internships, and entry-level hiring. |
+| **Visible Journey Memory** | **Weekly Consistency Rate** | Higher Day 14 comeback and multi-week retention without streak-break dropout. |
+| **Productive Execution** | **Proof-Backed Tasks Completed** | Shift from passive video consumption to tangible, saved deliverables each cycle. |
+| **Entrepreneurial Output** | **Real Milestones Shipped** | Concrete portfolio artifacts, customer interviews, and early ventures shipped by students. |
 
 ---
 
-## 5. Sustainable Business Model & Unit Economics
+## 5. Round 2 Execution Plan (10-Day Build Sprint: Dec 11–20, 2026) & Scalability
 
-Bunon is designed from day one for **Bangladesh student affordability** without burning venture subsidies on uncontrolled LLM calls:
+### 10-Day Build Sprint Roadmap
 
-- **Freemium B2C (Individual Students):**
-  - **Free Tier (`0 BDT`):** 1 active goal, full deterministic Today loop, shortcut chips, proof saving, and scoped mentor conversations.
-  - **Pro Pass (`BDT 149–249 / month`, student-friendly bKash/Nagad tier):** Multi-goal worlds (e.g., Freelancing + IELTS + Thesis simultaneously), expanded proof storage, deeper weekly reviews, and priority model tiering.
-- **Campus & Cohort B2B2C (Universities & Skill Bootcamps):**
-  - Pilot starting at **SUST (Sylhet)** with student clubs, career centers, and skill-development cohorts, expanding across public and private universities in Bangladesh on a per-cohort institutional license.
-- **Why Unit Economics Work:** Because **deterministic-first routing** handles routine reads, task picking, slicing, and shortcut chips at **`0` LLM tokens**—and tiered model routing reserves larger models only for complex mentoring or replanning—monthly per-user AI inference cost stays a small fraction of a BDT 149 student subscription.
-
----
-
-## 6. 10-Day Build Plan (December 11 – December 20, 2026)
-
-Team nullPointers will build the complete greenfield backend, PostgreSQL schema, 9-stage agent harness, and live Gemini integration across all 10 build days (exceeding the ≥ 8/10 active commit days requirement):
-
-| Day | Date | Milestone & Concrete Deliverables |
+| Days | Dates | Focus & Concrete Deliverables |
 | :--- | :--- | :--- |
-| **Day 1** | Dec 11 | Greenfield PostgreSQL schema, Row-Level Security (RLS) policies, auth wiring, and server-side repository layer. |
-| **Day 2** | Dec 12 | Harness Stages 1–2 (`Ingest` + `Context Assembly`) and canonical Today / Goal / Cycle read queries. |
-| **Day 3** | Dec 13 | Deterministic router, shortcut chip handlers (`0` LLM tokens), and typed tool execution contracts. |
-| **Day 4** | Dec 14 | Hybrid authorization engine (Classes A–D), proposal card persistence, and per-goal FIFO mutation queue. |
-| **Day 5** | Dec 15 | Atomic Class B PostgreSQL transactions, audit log ledger, and state-based field-level **Undo**. |
-| **Day 6** | Dec 16 | Tiered Google Gemini API firewall, skill loader (max 3 skills/turn), and structured JSON output validation. |
-| **Day 7** | Dec 17 | Scoped memory engine (`PERSON` / `DOMAIN` / `GOAL`), 12-item retrieval cap, `apply_memory_candidate()`, and Class D Forget. |
-| **Day 8** | Dec 18 | Private proof-of-work storage pipeline, completion-gated weekly cycle rollover, and schedule conflict math. |
-| **Day 9** | Dec 19 | Hierarchical conversation compaction, graceful fallback/budget degradation mode, and end-to-end integration tests. |
-| **Day 10** | Dec 20 | Performance polish, production deployment, demo seed verification, and final submission packaging. |
+| **Days 1–3** | Dec 11–13 | **Deterministic Backend & State Persistence:** Greenfield Supabase/PostgreSQL schema with Row-Level Security (RLS), authentication, completion-gated weekly cycles, deterministic router (`0`-token routine actions), and private proof storage. |
+| **Days 4–5** | Dec 14–15 | **Authorization, Undo & Memory Engine:** Classes A–D approval gates, per-goal FIFO mutation queue, atomic transactions, field-level state Undo, and transparent `About you` memory with 12-item retrieval cap and Forget confirmation. |
+| **Days 6–7** | Dec 16–17 | **Bounded Gemini AI Pipeline & Graceful Fallback:** Tiered Google Gemini API integration behind a server-side firewall for context-aware planning, Day 14 recovery, and task Q&A, paired with strict JSON validation and deterministic fallback under degraded/rate-limited conditions. |
+| **Days 8–9** | Dec 18–19 | **MCP Modular Tool Layer & Integration Testing:** Scoped MCP tool integrations (exact vetted guides, founder/peer discovery, niche feed), conversation compaction, and end-to-end verification tests. |
+| **Day 10** | Dec 20 | **Polish & Production Launch:** Performance optimization, live deployment, demo seed verification, and final submission packaging. |
+
+### Go-To-Market & Unit Economics
+
+- **Phased GTM Rollout:**
+  - **Phase 1 — SUST Campus Pilot:** Launch with student clubs, skill cohorts, and entrepreneurship societies at Shahjalal University of Science and Technology (SUST).
+  - **Phase 2 — Bangladesh Universities via Ambassadors:** Expand to public and private universities nationwide through campus ambassador cohorts.
+  - **Phase 3 — Phone-First, Low-Data National Scale:** Optimize for mobile-first, bandwidth-conscious learners across Bangladesh and South Asia.
+- **Sustainable Economics:** **Freemium** core (free single-goal deterministic execution) + affordable **BDT Student Pro Pass** (multi-goal workspaces, expanded proof storage, deeper weekly reviews) + **Campus & Cohort Partnerships**. Because Layer 01 (Deterministic Core) handles daily reads, check-offs, slicing, and scheduling at zero LLM tokens, per-student AI inference costs stay minimal and sustainable at student-friendly BDT pricing.
 
 ---
 
-## 7. Repository Structure & Local Run Commands
+## 6. AI & Third-Party Tools Disclosure (Aethermind 2026 Rulebook — Section 7.2)
+
+In full compliance with **Section 7.2** of the Aethermind 2026 Rulebook, Team NullPointers transparently discloses all AI assistants, media/production tools, third-party libraries, and planned external APIs:
+
+| Category | Tool / Library | Specific Usage & Scope |
+| :--- | :--- | :--- |
+| **Code & Engineering Assistance** | Google Gemini & Google Antigravity | Assisted with `bunon-v3` UI scaffolding, modular TypeScript refactoring, documentation drafting, and Remotion video motion-graphics code. |
+| **Voiceover & Pitch Video Production** | Google AI Studio (Gemini Flash TTS), Remotion, CapCut | Gemini Flash TTS generated pitch narration audio; Remotion and CapCut were used for motion graphics, video assembly, and captions. |
+| **Pitch Deck & Copy Drafting** | Google Gemini | Assisted with rubric alignment, 7-slide deck structure refinement, and voiceover script iteration. |
+| **Visual Assets** | AI-assisted illustration (`public/avatar.jpg`), Lucide Icons | Custom companion avatar portrait (`public/avatar.jpg`) for the Round 1 prototype; all UI icons from open-source `lucide-react`. |
+| **Frontend Frameworks & Third-Party Libraries** | `next` (`16.5.0`), `react` (`19.3.1`), `react-dom` (`19.3.1`), `lucide-react` (`^1.86.0`), `typescript` (`^5`), `tailwindcss` (`4.3.3`), `@tailwindcss/turbopack` (`4.3.3`), `eslint` (`^10`), `eslint-config-next` (`16.5.0`), `@types/node` (`^20`), `@types/react` (`^19`), `@types/react-dom` (`^19`) | Verified exact runtime and development packages in `package.json` powering the Round 1 static Next.js frontend prototype. |
+| **Planned External APIs (Round 2 — Not Active in Round 1)** | Google Gemini API, Supabase, MCP Tool Integrations | Planned for the Dec 11–20, 2026 build sprint for bounded reasoning, persistent state/auth, and modular tools. **Not installed or active in Round 1.** |
+
+**Human Ownership Statement:** Team NullPointers conceived and designed the core problem framing, deterministic-vs-AI agent harness architecture, Day 14 recovery flows, and product UX. Every line of generated code, documentation, deck copy, and media artifact was independently reviewed, edited, and verified by the team prior to submission.
+
+---
+
+## 7. Local Setup & Repository Structure
+
+### Run Locally
+
+Prerequisites: Node.js 20+ and `npm`.
+
+```bash
+npm install
+npm run dev        # Start local interactive preview (next dev)
+npm run typecheck  # Run strict TypeScript check (tsc --noEmit)
+npm run lint       # Run ESLint (eslint)
+npm run build      # Build static export bundle (next build)
+npm run start      # Run Next.js server (next start)
+```
+
+### Repository Structure
 
 ```text
 bunon-v3/
 ├── docs/
-│   └── architecture-overview.md   # Greenfield v3.0 9-stage harness & Classes A–D overview
+│   └── architecture-overview.md   # 9-stage harness lifecycle & Classes A–D architecture
 ├── public/
-│   └── avatar.jpg                 # Companion avatar asset
+│   └── avatar.jpg                 # Companion avatar asset & static SVGs
 ├── src/
-│   ├── app/                       # Next.js 16 App Router shell (static export, zero API routes)
-│   ├── components/                # TodayDock, ChatStream, ProposalCard, ProofSheet, WovenThreadPath, Memory views
-│   ├── data/                      # Deterministic Rafi (Day 14) demo state & initial memories
-│   ├── lib/                       # Client-side deterministic mentor engine, state mutations & field-level undo
-│   └── types/                     # Strict TypeScript domain contracts (zero `any`)
-├── LICENSE                        # MIT License (Team nullPointers)
-├── next.config.ts                 # Configured with `output: "export"` & `images: { unoptimized: true }`
-├── package.json                   # Frontend-only dependencies (zero DB / AI SDKs)
-└── README.md
-```
-
-### Run Locally
-
-```bash
-npm install
-npm run dev       # Start local interactive preview at http://localhost:3000
-npm run typecheck # Run strict TypeScript check (tsc --noEmit)
-npm run build     # Build static export bundle into ./out
+│   ├── app/                       # Next.js App Router shell (layout, page, globals)
+│   ├── components/                # TodayDock, ProposalCard, MemoryView, WovenThreadPath, ProofSheet, AttachSheet, ChatStream
+│   ├── data/                      # Rafi Day 14 demo state, IELTS goal data & initial memories
+│   ├── lib/                       # Deterministic mentor engine, state mutations, field-level undo & React state hook
+│   └── types/                     # Strict TypeScript domain contracts
+├── eslint.config.mjs              # ESLint configuration
+├── LICENSE                        # Apache License 2.0
+├── next.config.ts                 # Next.js static export configuration
+├── package.json                   # Frontend-only dependencies & scripts
+├── tsconfig.json                  # TypeScript configuration
+└── README.md                      # Submission documentation
 ```
 
 ---
 
-## 8. AI & Third-Party Tools Disclosure (Mandatory — Section 7.2)
+## 8. Team & License
 
-In full compliance with Aethermind 2026 transparency rules, Team nullPointers discloses all AI tools, planned APIs, open-source libraries, and visual assets used in this project:
-
-- **AI Coding Assistants:** Google Gemini / Antigravity were used to assist with frontend UI scaffolding, component refactoring, documentation formatting, and code review. All architecture decisions, product specs, and final code verification were owned by Team nullPointers.
-- **Planned AI APIs (Dec 11–20 Build Phase):** **Google Gemini API** (tiered model routing behind a server-side firewall with deterministic-first fallback). *No AI API keys or SDKs are included in this Round 1 static prototype.*
-- **Open-Source Frameworks & Libraries:** [Next.js 16](https://nextjs.org/), [React 19](https://react.dev/), [TypeScript 5](https://www.typescriptlang.org/), [Tailwind CSS v4](https://tailwindcss.com/), and [Lucide React (`lucide-react`)](https://lucide.dev/).
-- **Visual Assets:** The companion portrait (`public/avatar.jpg`) is an AI-assisted custom companion avatar illustration created for the Bunon Round 1 prototype; all UI icons are provided by the open-source `lucide-react` icon library.
+- **Team:** **Team NullPointers** — Shahjalal University of Science and Technology (SUST), Sylhet, Bangladesh
+- **Track:** Aethermind 2026 — EdTech Track
+- **License:** Licensed under the **Apache License 2.0** — see [`LICENSE`](./LICENSE) for full terms.
