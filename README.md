@@ -6,11 +6,11 @@
 
 | Resource | Link |
 | :--- | :--- |
-| **Live Round 1 Prototype** | `https://bunonv1.vercel.app/` |
-| **Pitch Deck (PDF)** | `[[Insert Google Drive Public PDF URL]](https://drive.google.com/file/d/1GehsRBAHGzEoPzlOt0scZNw5N62nyH9y/view?usp=sharing)` |
-| **3-Minute Video Pitch** | `[[Insert YouTube Public/Unlisted URL]](https://youtu.be/0hchq2oIhn8)` |
-| **Architecture Overview** | [`docs/architecture-overview.md`](./docs/architecture-overview.md) |
-| **License** | Apache License 2.0 ([`LICENSE`](./LICENSE)) |
+| **Live Round 1 Prototype** | `https://bunonv1.vercel.app/`
+| **Pitch Deck (PDF)** | `[[pitch deck]](https://drive.google.com/file/d/1GehsRBAHGzEoPzlOt0scZNw5N62nyH9y/view?usp=sharing)`
+| **3-Minute Video Pitch** | `[[YouTube]](https://youtu.be/0hchq2oIhn8)`
+| **Architecture Overview** | [`docs/architecture-overview.md`](./docs/architecture-overview.md)
+| **License** | Apache License 2.0 ([`LICENSE`](./LICENSE))
 
 ---
 
