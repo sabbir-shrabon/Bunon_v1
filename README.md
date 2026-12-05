@@ -6,11 +6,11 @@
 
 | Resource | Link |
 | :--- | :--- |
-| **Live Round 1 Prototype** | `[Insert Vercel / Netlify URL]` |
-| **Lean Canvas / Pitch Deck (PDF)** | `[Insert Google Drive Public PDF URL]` |
+| **Live Round 1 Prototype** | `https://bunonv1.vercel.app/` |
+| **Pitch Deck (PDF)** | `[[Insert Google Drive Public PDF URL]](https://drive.google.com/file/d/1GehsRBAHGzEoPzlOt0scZNw5N62nyH9y/view?usp=sharing)` |
 | **3-Minute Video Pitch** | `[Insert YouTube Public/Unlisted URL]` |
 | **Architecture Overview** | [`docs/architecture-overview.md`](./docs/architecture-overview.md) |
-| **License** | MIT ([`LICENSE`](./LICENSE)) |
+| **License** | Apache License 2.0 ([`LICENSE`](./LICENSE)) |
 
 ---
 
